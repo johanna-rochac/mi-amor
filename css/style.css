@@ -1,0 +1,249 @@
+/* RESET GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    /* Fondo con un patrón sutil de corazones rosas muy tenues */
+    background-color: #FFF0F2; 
+    background-image: radial-gradient(#FFB6C1 10%, transparent 11%), radial-gradient(#FFB6C1 10%, transparent 11%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 1. PANTALLA DE BIENVENIDA */
+.bienvenida-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFF0F2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.bienvenida-contenido {
+    text-align: center;
+    padding: 20px;
+}
+
+.corazon-bienvenida {
+    font-size: 3rem;
+    animation: latido 1.2s infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.bienvenida-contenido h2 {
+    font-family: 'Playfair Display', serif;
+    color: #D14D58; /* Rojo suave tirando a fresa */
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.bienvenida-contenido p {
+    font-size: 0.9rem;
+    color: #8C6A6E;
+    margin-bottom: 25px;
+}
+
+.btn-abrir-carta {
+    background-color: #FF8A95; /* Rosa romántico alegre */
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 138, 149, 0.4);
+    transition: all 0.2s ease;
+}
+
+.btn-abrir-carta:hover {
+    transform: scale(1.05);
+    background-color: #D14D58; /* Cambia a rojo suave al pasar el dedo */
+}
+
+/* 2. CONTROL DE VISIBILIDAD */
+.contenido-oculto {
+    display: none;
+    opacity: 0;
+}
+
+.contenido-visible {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+    width: 100%;
+    opacity: 1;
+    animation: aparicionSuave 0.8s ease forwards;
+}
+
+@keyframes aparicionSuave {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. LA CARTA ROMÁNTICA (Contenedor) */
+.carta-container-romantica {
+    background: #f9eeee;
+    max-width: 430px;
+    width: 100%;
+    padding: 45px 30px;
+    border-radius: 30px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(209, 77, 88, 0.1);
+    
+    /* INTERIOR: Borde doble de corazones/puntos románticos */
+    border: 3px double #FFB6C1; 
+}
+
+/* Corazones en las esquinas */
+.corazon-esquina {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+.izq { top: 15px; left: 15px; }
+.der { top: 15px; right: 15px; }
+.izq-inf { bottom: 15px; left: 15px; }
+.der-inf { bottom: 15px; right: 15px; }
+
+/* Cabecera */
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    color: #D14D58; /* Rojo suave */
+    font-style: italic;
+    margin-bottom: 5px;
+}
+
+.fecha {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #A68589;
+    text-transform: uppercase;
+}
+
+.linea-divisoria {
+    margin: 15px 0 25px 0;
+    font-size: 1rem;
+    position: relative;
+}
+.linea-divisoria::before, .linea-divisoria::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background-color: #FFC0CB;
+}
+.linea-divisoria::before { left: 5%; }
+.linea-divisoria::after { right: 5%; }
+
+/* Marco de la foto */
+.galeria-romantica {
+    margin-bottom: 30px;
+}
+
+.foto-marco-bonito {
+    background: #FFF5F6;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px dashed #FF8A95; /* Borde de rayitas rosadas adorable */
+    box-shadow: 0 8px 20px rgba(255, 138, 149, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.foto-marco-bonito:hover {
+    transform: scale(1.02);
+}
+
+.foto-marco-bonito img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Dedicatoria */
+.dedicatoria {
+    text-align: justify;
+    margin-bottom: 35px;
+}
+
+.dedicatoria p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #594043; /* Café rojizo suave para lectura idónea */
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+/* Reproductor Fresa con Crema */
+.reproductor-fresa {
+    background: #FFF5F6;
+    padding: 15px 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #FFE0E3;
+}
+
+.info-cancion {
+    text-align: left;
+}
+
+.titulo-cancion {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #D14D58;
+}
+
+.artista {
+    font-size: 0.8rem;
+    color: #A68589;
+    margin-top: 1px;
+}
+
+.btn-play-fresa {
+    background: #D14D58; /* Rojo suave */
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(209, 77, 88, 0.3);
+    transition: background-color 0.2s;
+}
+
+.btn-play-fresa:hover {
+    background-color: #FF8A95;
+}
